@@ -3,8 +3,8 @@
 'use strict';
 /* ================== CONFIG ================== */
 const WA_NUMBERS = [
-  { n: '50762504804', label: '+507 6250-4804' },
-  { n: '50764142350', label: '+507 6414-2350' }
+  { n: '50764142350', label: '+507 6414-2350', es: 'Oficina · atención principal', en: 'Office · main line' },
+  { n: '50762504804', label: '+507 6250-4804', es: 'Línea alterna', en: 'Alternate line' }
 ];
 const WA_NUMBER = WA_NUMBERS[0].n;
 const FORM_WEBHOOK = 'https://hook.us2.make.com/hwe0zyxbs2bpdfqtjedqtoibrirshu7l';
@@ -98,11 +98,11 @@ document.body.appendChild(pick);
 pick.addEventListener('click', e => { if (e.target === pick) pick.close(); });
 $('#wpC', pick).addEventListener('click', () => pick.close());
 function openPicker(msg, formUrl) {
-  if (typeof pick.showModal !== 'function') { track('whatsapp_click', { contact: 'principal' }, ['Contact', { content_name: 'WhatsApp' }]); window.open(waLink(WA_NUMBER, msg), '_blank', 'noopener'); return; }
+  if (typeof pick.showModal !== 'function') { track('whatsapp_click', { contact: 'oficina' }, ['Contact', { content_name: 'WhatsApp' }]); window.open(waLink(WA_NUMBER, msg), '_blank', 'noopener'); return; }
   $('#wpT', pick).textContent = formUrl ? L('¿Cómo prefiere cotizar?', 'How would you like to get a quote?') : L('Escríbanos por WhatsApp', 'Message us on WhatsApp');
   $('#wpP', pick).textContent = L('El mensaje ya va escrito.', 'Your message is ready.');
   $('#wpC', pick).textContent = L('Cancelar', 'Cancel');
-  let h = WA_NUMBERS.map((w, i) => `<a class="wa-opt" href="${waLink(w.n, msg)}" target="_blank" rel="noopener"><span class="wa-dot">${WA_ICON}</span><span><b>WhatsApp ${w.label}</b><small>${L(i ? 'Oficina' : 'Contacto principal', i ? 'Office' : 'Main contact')}</small></span></a>`).join('');
+  let h = WA_NUMBERS.map((w, i) => `<a class="wa-opt" href="${waLink(w.n, msg)}" target="_blank" rel="noopener"><span class="wa-dot">${WA_ICON}</span><span><b>WhatsApp ${w.label}</b><small>${L(w.es, w.en)}</small></span></a>`).join('');
   if (formUrl) h += `<a class="wa-opt wa-form" href="${formUrl}"><span class="wa-dot">✎</span><span><b>${L('Llenar formulario', 'Fill in the form')}</b><small>${L('Respuesta en menos de 24 h', 'Reply within 24 h')}</small></span></a>`;
   $('#wpL', pick).innerHTML = h;
   $$('.wa-opt', pick).forEach(a => a.addEventListener('click', () => setTimeout(() => pick.close(), 50)));
@@ -461,7 +461,7 @@ if (form) {
       const wa = waLink(WA_NUMBER, lines), ok = F('okPhotos');   // the button in the success box becomes "send the request on WhatsApp"
       ok.classList.remove('js-wa'); ok.href = wa; ok.querySelector('span').textContent = L('Enviar la solicitud por WhatsApp', 'Send the request on WhatsApp');
       window.open(wa, '_blank', 'noopener');
-      F('okText').textContent = L('Abrimos WhatsApp con sus datos para que nos envíe la solicitud; adjunte ahí las fotos del sitio. Si no se abrió, escríbanos al +507 6250-4804.', 'We opened WhatsApp with your details so you can send us the request; attach the site photos there. If it did not open, message us at +507 6250-4804.');
+      F('okText').textContent = L('Abrimos WhatsApp con sus datos para que nos envíe la solicitud; adjunte ahí las fotos del sitio. Si no se abrió, escríbanos al +507 6414-2350.', 'We opened WhatsApp with your details so you can send us the request; attach the site photos there. If it did not open, message us at +507 6414-2350.');
     }
     F('okPhotos').dataset.name = data.name;
     form.classList.add('sent'); F('formOk').hidden = false; F('formOk').focus();
