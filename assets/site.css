@@ -841,3 +841,4 @@ span.f-l{cursor:default}
 .rent-terms li b{font-weight:700}
 @media(max-width:600px){.rent-terms li{grid-template-columns:1fr;gap:2px}}
 .rent-cta{margin-top:22px}
+.avail-always b{color:#1DB954}
