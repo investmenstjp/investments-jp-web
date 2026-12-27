@@ -811,3 +811,33 @@ section{padding-block:52px}
 .pl-red{fill:var(--red)}
 .mod-card .plan2{height:88%;width:auto;max-width:92%}
 .go-img.go-plan .plan2{height:74%;width:auto;max-width:90%}
+
+/* v74 — disponible ahora, pie ampliado, patios, alquiler */
+.avail{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 22px}
+.avail-c{margin:18px 0 26px}
+.avail-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.05rem}
+.avail-dot{width:10px;height:10px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 4px rgba(29,185,84,.18)}
+.avail-upd{margin-left:auto;font-size:.8rem;color:var(--gray)}
+.avail-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.avail-list li{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.avail-list li b{font-size:.95rem}
+.avail-list li span{color:#3A3F45}
+.avail-list a{color:var(--red);font-weight:700;text-decoration:none}
+.avail-note{margin-top:12px;font-size:.92rem;color:var(--gray)}
+.avail-note a{color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:600px){.avail-list li{grid-template-columns:1fr;gap:2px}.avail-upd{margin-left:0;flex-basis:100%}}
+.f-social{display:grid;gap:2px;margin-top:12px}
+.f-l small{font-size:.8em;color:var(--gray);font-weight:400}
+span.f-l{cursor:default}
+.yards{margin-top:28px}
+.yards h2{font-size:clamp(1.5rem,3vw,2rem)}
+.yard-grid{display:grid;gap:14px;margin-top:18px}
+@media(min-width:700px){.yard-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.yard-grid{grid-template-columns:repeat(4,1fr)}}
+.yard-grid .ct b{font-size:1rem}
+.yard-grid .ct span{color:#3A3F45;line-height:1.5}
+.rent-terms{margin-top:22px;gap:14px}
+.rent-terms li{display:grid;grid-template-columns:160px 1fr;gap:12px;font-weight:400;align-items:baseline}
+.rent-terms li b{font-weight:700}
+@media(max-width:600px){.rent-terms li{grid-template-columns:1fr;gap:2px}}
+.rent-cta{margin-top:22px}

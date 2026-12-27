@@ -1,4 +1,4 @@
-/* Investments JP v6 — shared script for every page */
+/* Investments JP v11 — shared script for every page */
 (function () {
 'use strict';
 /* ================== CONFIG ================== */
@@ -247,10 +247,11 @@ if (form) {
   const setPin = (la, lo, opts) => {
     opts = opts || {};
     F('f_lat').value = fmt(la); F('f_lng').value = fmt(lo); F('f_pin').value = gmaps(la, lo); setErr('f_pin', '');
+    track('quote_pin_set', { via: opts.via || 'map' });
     if (map) {
       if (!marker) {
         marker = window.L.marker([la, lo], { draggable: true, icon: window.L.divIcon({ className: 'geo-pin', html: PIN_SVG, iconSize: [34, 44], iconAnchor: [17, 43] }), keyboard: false }).addTo(map);
-        marker.on('dragend', () => { const q = marker.getLatLng(); setPin(q.lat, q.lng, { fromDrag: true }); });
+        marker.on('dragend', () => { const q = marker.getLatLng(); setPin(q.lat, q.lng, { fromDrag: true, via: 'drag' }); });
       } else marker.setLatLng([la, lo]);
       if (opts.zoom) map.setView([la, lo], Math.max(map.getZoom(), opts.zoom));
     }
@@ -270,7 +271,7 @@ if (form) {
       LF.control.layers({ [L('Mapa', 'Map')]: street, [L('Satélite', 'Satellite')]: sat }, null, { position: 'topright', collapsed: false }).addTo(map);
       map.on('click', e => {
         if (map.getZoom() < 14) { map.setView(e.latlng, 15); showGeo(L('Acerque un poco más y toque el punto exacto donde irá el contenedor.', 'Zoom in a little more and tap the exact spot where the container will go.')); return; }
-        setPin(e.latlng.lat, e.latlng.lng, { zoom: 16 });
+        setPin(e.latlng.lat, e.latlng.lng, { zoom: 16, via: 'tap' });
       });
       if (touch) {   // on phones a one-finger drag scrolls the page until the client taps the map once
         const ov = document.createElement('button'); ov.type = 'button'; ov.className = 'geo-ov'; ov.textContent = L('Toque para activar el mapa', 'Tap to activate the map');
@@ -301,7 +302,7 @@ if (form) {
       if (js && js[0]) {
         const la = parseFloat(js[0].lat), lo = parseFloat(js[0].lon);
         if (map) { map.setView([la, lo], 15); showGeo(L('Lugar encontrado. Ahora acerque el mapa y toque el punto exacto donde irá el contenedor.', 'Place found. Now zoom in and tap the exact spot where the container will go.')); }
-        else setPin(la, lo, {});
+        else setPin(la, lo, { via: 'search' });
       } else showGeo(L('No encontramos ese lugar. Pruebe con el nombre del pueblo o corregimiento, o use «Mi ubicación».', 'We could not find that place. Try the town or district name, or use "My location".'), true);
     } catch (e) { showGeo(L('No se pudo buscar en este momento. Toque el mapa para marcar el punto o use «Mi ubicación».', 'Search is unavailable right now. Tap the map to mark the spot or use "My location".'), true); }
     b.disabled = false;
@@ -320,7 +321,7 @@ if (form) {
         showGeo(L(`Ubicación aproximada (±${acc >= 1000 ? (acc / 1000).toFixed(1) + ' km' : Math.round(acc) + ' m'}). Acerque el mapa y toque el punto exacto, o pegue el enlace de Google Maps.`, `Approximate location (±${acc >= 1000 ? (acc / 1000).toFixed(1) + ' km' : Math.round(acc) + ' m'}). Zoom in and tap the exact spot, or paste the Google Maps link.`), true);
         return;
       }
-      setPin(pos.coords.latitude, pos.coords.longitude, { zoom: 17, acc });
+      setPin(pos.coords.latitude, pos.coords.longitude, { zoom: 17, acc, via: 'gps' });
     }, err => {
       b.disabled = false;
       if (pinValue()) { showGeo(L('No se pudo obtener su ubicación, pero ya hay un punto marcado. Revise que sea el correcto.', 'Could not get your location, but a spot is already marked. Check that it is the right one.')); return; }
@@ -334,7 +335,7 @@ if (form) {
     if (!raw) { clearPin(); return; }
     const c = raw.match(COORDS_RE), fromLink = c ? [parseFloat(c[1]), parseFloat(c[2])] : coordsFromLink(raw);
     if (fromLink && Math.abs(fromLink[0]) <= 90 && Math.abs(fromLink[1]) <= 180) {
-      setPin(fromLink[0], fromLink[1], { zoom: 16 });
+      setPin(fromLink[0], fromLink[1], { zoom: 16, via: 'link' });
       if (fromLink[0] < 7 || fromLink[0] > 10 || fromLink[1] < -83.2 || fromLink[1] > -77) showGeo(`${geoStatus.innerHTML}<br><span class="geo-sub">${L('Ese punto queda fuera de Panamá. ¿Están invertidas latitud y longitud?', 'That point is outside Panamá. Are latitude and longitude swapped?')}</span>`, true);
       return;
     }
@@ -395,6 +396,7 @@ if (form) {
     phBusy = false; F('phBtn').disabled = false;
     photos.forEach((p, i) => { p.filename = `foto-${i + 1}.jpg`; });
     renderPhotos();
+    if (photos.length) track('quote_photo_added', { count: photos.length });
     if (failed) setErr('f_photos', L('Una de las fotos no se pudo leer. Intente con otra.', 'One of the photos could not be read. Try another one.'));
     if (files.length > room) phCount.textContent += ' · ' + L(`Solo se tomaron ${room}: el máximo es ${MAX_PHOTOS}.`, `Only ${room} were added: the maximum is ${MAX_PHOTOS}.`);
   });
