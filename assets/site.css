@@ -833,7 +833,7 @@ span.f-l{cursor:default}
 .yards h2{font-size:clamp(1.5rem,3vw,2rem)}
 .yard-grid{display:grid;gap:14px;margin-top:18px}
 @media(min-width:700px){.yard-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.yard-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.yard-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
 .yard-grid .ct b{font-size:1rem}
 .yard-grid .ct span{color:#3A3F45;line-height:1.5}
 .rent-terms{margin-top:22px;gap:14px}
