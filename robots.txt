@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /copiar.html
 Sitemap: https://investments-jp.com/sitemap.xml
