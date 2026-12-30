@@ -9,3 +9,6 @@
 # Fotos y videos: pueden guardarse en caché una semana (los archivos nuevos siempre llevan nombre nuevo)
 /media/*
   Cache-Control: public, max-age=604800
+
+/firma/*
+  Cache-Control: public, max-age=604800
